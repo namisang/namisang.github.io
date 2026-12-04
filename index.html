@@ -4,303 +4,528 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Namish Maravanthe — Nisang</title>
-  <meta name="description" content="Namish Maravanthe — Frontend & static websites. Nisang [Bharat Nisang]." />
+  <meta name="description" content="Namish Maravanthe — Frontend & Static Web Engineering. Nisang [Bharat Nisang]." />
   <link rel="icon" type="image/png" href="assets/Logo.png" />
   <style>
     :root {
-      --paper: #f2f0e9;
-      --ink: #111111;
-      --dim: #5c5a52;
-      --acid: #c8ff00;
-      --line: #111111;
+      --bg: #000000;
+      --surface: #0a0a0c;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #86868b;
+      --accent: #38bdf8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
 
-    ::selection {
-      background: var(--acid);
-      color: var(--ink);
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      line-height: 1.45;
-      padding: 1.5rem;
-      max-width: 1080px;
-      margin: 0 auto;
+      overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    /* Top Strip — Raw Logo, Zero Box */
-    .topbar {
+    /* Translucent Floating Top Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      padding-bottom: 1rem;
-      border-bottom: 1.5px solid var(--line);
-      gap: 1rem;
+      align-items: center;
+      padding: 1rem 6vw;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
     }
 
     .logo-raw {
-      height: 44px;
+      height: 28px;
       width: auto;
       display: block;
-      /* Zero background, zero padding, zero border */
     }
 
-    .status {
-      text-align: right;
-      color: var(--dim);
+    .nav-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.18);
     }
 
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: var(--ink);
-      margin-right: 6px;
-      animation: blink 1.4s steps(2, start) infinite;
+    .nav-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text);
     }
 
-    @keyframes blink {
-      to { visibility: hidden; }
+    .nav-cta {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--text);
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    /* Main Identity Block — Namish First */
-    .identity {
-      padding: 3.5rem 0 3rem;
-      border-bottom: 1.5px solid var(--line);
+    .nav-cta:hover {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+    /* Cinematic Full-Height Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 6vw 5rem;
+    }
+
+    /* Subtle Ambient Spotlight */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 22%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60vw;
+      max-width: 680px;
+      height: 320px;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.14) 0%, rgba(0, 0, 0, 0) 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
     }
 
     h1 {
-      font-size: clamp(2.8rem, 8.5vw, 6.2rem);
-      font-weight: 800;
-      line-height: 0.94;
-      letter-spacing: -0.045em;
-      margin-bottom: 1.75rem;
-    }
-
-    .sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 2rem;
-      align-items: start;
-    }
-
-    .brand-tag {
-      display: inline-block;
-      background: var(--acid);
-      padding: 0.2rem 0.45rem;
-      border: 1px solid var(--line);
+      font-size: clamp(2.6rem, 6.5vw, 5rem);
       font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      background: linear-gradient(180deg, #ffffff 30%, #8e8e93 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.25rem;
     }
 
-    .bio {
-      font-size: 1.25rem;
+    .hero-sub {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--muted);
+      font-weight: 400;
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
       font-weight: 500;
-      letter-spacing: -0.015em;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .btn-light:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* Engineering Specs Strip (DJI Key-Metrics Style) */
+    .metrics {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 4.5rem 6vw;
+      background: var(--surface);
+    }
+
+    .metrics-grid {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #ffffff 20%, #71717a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Craft / Capabilities Showcase */
+    .showcase {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 7rem 6vw;
+    }
+
+    .showcase-head {
+      margin-bottom: 4rem;
+    }
+
+    .showcase-head h2 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .showcase-head p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 520px;
+    }
+
+    .feature-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .feature-panel {
+      background: linear-gradient(145deg, #0d0d10 0%, #050506 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      transition: border-color 0.35s ease, transform 0.35s ease;
+    }
+
+    .feature-panel:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .feature-panel h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-panel p {
+      color: var(--muted);
+      font-size: 0.98rem;
       max-width: 540px;
     }
 
-    /* Raw Spec Table (What I Do) */
-    .spec-section {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 2rem;
-      padding: 2.5rem 0;
-      border-bottom: 1.5px solid var(--line);
+    .feature-tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
     }
 
-    .spec-list {
-      list-style: none;
+    /* =========================================================
+       FUTURE WORK SHOWCASE (Uncomment when ready to add builds)
+       =========================================================
+    <section class="showcase" id="work" style="padding-top: 0;">
+      <div class="showcase-head reveal">
+        <h2>Selected Builds</h2>
+        <p>Production interfaces engineered for speed.</p>
+      </div>
+      <div class="feature-rows">
+        <div class="feature-panel reveal">
+          <div>
+            <h3>Project Name</h3>
+            <p>Brief overview of the build and performance outcome.</p>
+          </div>
+          <a href="#" class="feature-tag" style="text-decoration: none;">View Live &rarr;</a>
+        </div>
+      </div>
+    </section>
+    */
+
+    /* Closing Contact */
+    .closing {
+      text-align: center;
+      padding: 6rem 6vw 7rem;
+      border-top: 1px solid var(--border);
+      background: radial-gradient(ellipse at bottom, rgba(56, 189, 248, 0.08) 0%, #000000 65%);
     }
 
-    .spec-list li {
-      padding: 0.95rem 0;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-    }
-
-    .spec-list li:last-child {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .spec-name {
-      font-size: 1.15rem;
+    .closing h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.85rem;
     }
 
-    .spec-note {
-      color: var(--dim);
-      text-align: right;
+    .closing p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.25rem;
     }
 
-    /* Direct Contact Strip */
-    .contact-section {
-      padding: 2.75rem 0;
+    /* Minimal Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 6vw;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
-    .links {
+    .footer-left {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 0.75rem;
     }
 
-    .raw-link {
-      display: inline-block;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 0.75rem 1.2rem;
-      border: 1.5px solid var(--line);
-      background: transparent;
-      transition: background 0.12s, transform 0.12s;
-    }
-
-    .raw-link:hover {
-      background: var(--acid);
-      transform: translate(-2px, -2px);
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-
-    /* Footer */
-    footer {
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      color: var(--dim);
+    .footer-logo {
+      height: 18px;
+      width: auto;
+      opacity: 0.85;
     }
 
     footer a {
-      color: var(--ink);
-      text-decoration: underline;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
     }
 
-    @media (max-width: 700px) {
-      .sub-grid,
-      .spec-section {
+    footer a:hover {
+      color: var(--text);
+    }
+
+    /* Smooth Scroll-Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .metrics-grid {
         grid-template-columns: 1fr;
-        gap: 1rem;
+        gap: 2rem;
       }
-      .spec-list li {
+      .feature-panel {
         flex-direction: column;
-        gap: 0.25rem;
+        align-items: flex-start;
+        padding: 1.85rem;
       }
-      .spec-note { text-align: left; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Raw Top Bar -->
-  <header class="topbar">
-    <a href="https://nisang.in" aria-label="Nisang">
-      <img src="assets/Logo.png" alt="Nisang" class="logo-raw" />
-    </a>
-    <div class="status mono">
-      <span class="dot"></span>OPEN FOR WORK &middot; 2026
+  <!-- Floating Glass Nav -->
+  <nav>
+    <div class="nav-left">
+      <a href="https://nisang.in" aria-label="Nisang">
+        <img src="assets/Logo.png" alt="Nisang" class="logo-raw" />
+      </a>
+      <span class="nav-divider"></span>
+      <span class="nav-name">Namish Maravanthe</span>
     </div>
-  </header>
+    <a class="nav-cta" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20visited%20nisang.in%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+      Get in Touch
+    </a>
+  </nav>
 
-  <!-- Namish Identity -->
-  <main>
-    <section class="identity">
-      <p class="mono" style="margin-bottom: 0.75rem;">[00] FRONTEND &amp; STATIC WEB</p>
-      <h1>NAMISH<br>MARAVANTHE</h1>
+  <!-- Hero Reveal -->
+  <section class="hero">
+    <div class="hero-content reveal">
+      <p class="eyebrow">Nisang &middot; Bharat Nisang</p>
+      <h1>Namish Maravanthe</h1>
+      <p class="hero-sub">
+        Precision frontend engineering and static web design. Built for sub-second speed, clean architecture, and zero visual noise.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-glass btn-light" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20visited%20nisang.in%20and%20would%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener">
+          WhatsApp &rarr;
+        </a>
+        <a class="btn-glass btn-outline" href="mailto:namish@nisang.in?subject=Project%20Inquiry">
+          namish@nisang.in
+        </a>
+      </div>
+    </div>
+  </section>
 
-      <div class="sub-grid">
+  <!-- Engineering Metrics -->
+  <section class="metrics">
+    <div class="metrics-grid">
+      <div class="reveal">
+        <div class="metric-val">&lt; 0.4s</div>
+        <div class="metric-label">Target Load Latency</div>
+      </div>
+      <div class="reveal">
+        <div class="metric-val">100%</div>
+        <div class="metric-label">Hand-Crafted Static Code</div>
+      </div>
+      <div class="reveal">
+        <div class="metric-val">Zero</div>
+        <div class="metric-label">Framework Bloat or Server Overhead</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="showcase">
+    <div class="showcase-head reveal">
+      <h2>Engineered for Clarity.</h2>
+      <p>Every interface is built from the ground up to feel effortless on every screen.</p>
+    </div>
+
+    <div class="feature-rows">
+      <div class="feature-panel reveal">
         <div>
-          <span class="brand-tag mono">NISANG [BHARAT NISANG]</span>
-          <p class="mono" style="color: var(--dim); margin-top: 0.6rem;">nisang.in</p>
+          <h3>Static Web Architecture</h3>
+          <p>Lightweight, responsive websites built with pure HTML5 and modern CSS—delivering instant rendering and global CDN readiness.</p>
         </div>
-        <p class="bio">
-          I build raw, fast, zero-bloat static websites and custom frontend interfaces. No heavy CMS, no template fluff—just clean HTML, CSS, and JavaScript that loads instantly.
-        </p>
+        <span class="feature-tag">Core Web</span>
       </div>
-    </section>
 
-    <!-- What I Build -->
-    <section class="spec-section">
-      <div class="mono">[01] WHAT I BUILD</div>
-      <ul class="spec-list">
-        <li>
-          <span class="spec-name">Static Websites</span>
-          <span class="spec-note mono">HTML / CSS / ZERO SERVER COST</span>
-        </li>
-        <li>
-          <span class="spec-name">Landing Pages</span>
-          <span class="spec-note mono">CUSTOM LAYOUT / FAST LOAD</span>
-        </li>
-        <li>
-          <span class="spec-name">Frontend Interfaces</span>
-          <span class="spec-note mono">VANILLA JS / INTERACTIVE TOOLS</span>
-        </li>
-      </ul>
-    </section>
+      <div class="feature-panel reveal">
+        <div>
+          <h3>Product &amp; Launch Pages</h3>
+          <p>Dark-mode, high-contrast landing pages crafted to present products and brands with cinematic focus and clean typography.</p>
+        </div>
+        <span class="feature-tag">Frontend UI</span>
+      </div>
 
-    <!-- =========================================================
-         FUTURE WORK ARCHIVE (Uncomment when ready)
-         =========================================================
-    <section class="spec-section">
-      <div class="mono">[02] INDEX / WORK</div>
-      <ul class="spec-list">
-        <li>
-          <a href="#" class="spec-name" style="color: inherit;">Project Name &nearr;</a>
-          <span class="spec-note mono">2026 &middot; STATIC SITE</span>
-        </li>
-      </ul>
-    </section>
-    -->
+      <div class="feature-panel reveal">
+        <div>
+          <h3>Interactive Client Interfaces</h3>
+          <p>Custom vanilla JavaScript tools, filters, and data views that run directly in the browser with zero lag.</p>
+        </div>
+        <span class="feature-tag">JavaScript</span>
+      </div>
+    </div>
+  </section>
 
-    <!-- Direct Ping -->
-    <section class="contact-section">
-      <div class="mono">[02] DIRECT PING</div>
-      <div class="links">
-        <a class="raw-link" href="https://wa.me/919606240543?text=Hey%20Namish%2C%20saw%20nisang.in" target="_blank" rel="noopener">
-          WHATSAPP: +91 96062 40543 &nearr;
+  <!-- Closing CTA -->
+  <section class="closing">
+    <div class="reveal">
+      <h2>Ready when you are.</h2>
+      <p>Direct communication. Fast turnaround. Built under Nisang.</p>
+      <div class="hero-actions">
+        <a class="btn-glass btn-light" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20let%27s%20talk%20about%20a%20project." target="_blank" rel="noopener">
+          +91 96062 40543
         </a>
-        <a class="raw-link" href="mailto:namish@nisang.in">
-          NAMISH@NISANG.IN &nearr;
+        <a class="btn-glass btn-outline" href="mailto:namish@nisang.in">
+          namish@nisang.in
         </a>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <!-- Minimal Footer -->
-  <footer class="mono">
-    <span>NAMISH MARAVANTHE &mdash; NISANG [BHARAT NISANG]</span>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">
+      <img src="assets/Logo.png" alt="Nisang" class="footer-logo" />
+      <span>&copy; 2026 Namish Maravanthe &middot; Nisang [Bharat Nisang]</span>
+    </div>
     <div>
-      <a href="https://nisang.in">NISANG.IN</a>
-      <!-- FUTURE SOCIALS
-      &middot; <a href="https://github.com/namisang" target="_blank" rel="noopener">GITHUB</a>
+      <a href="https://nisang.in">nisang.in</a>
+      <!-- FUTURE SOCIAL LINKS
+      &nbsp;&middot;&nbsp; <a href="https://github.com/namisang" target="_blank" rel="noopener">GitHub</a>
       -->
     </div>
   </footer>
 
+  <!-- Smooth Reveal Script -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
