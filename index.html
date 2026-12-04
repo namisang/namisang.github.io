@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Namish Maravanthe — Nisang</title>
-  <meta name="description" content="Namish Maravanthe — Frontend & Static Web Engineering. Nisang [Bharat Nisang]." />
+  <title>Namish Maravanthe — Frontend & Static Web Portfolio</title>
+  <meta name="description" content="Portfolio of Namish Maravanthe — Frontend and static website design under Nisang [Bharat Nisang]." />
   <link rel="icon" type="image/png" href="assets/Logo.png" />
   <style>
     :root {
       --bg: #000000;
       --surface: #0a0a0c;
+      --surface-hover: #111115;
       --border: rgba(255, 255, 255, 0.08);
       --text: #f5f5f7;
       --muted: #86868b;
@@ -77,6 +78,23 @@
       color: var(--text);
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a.link {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a.link:hover {
+      color: var(--text);
+    }
+
     .nav-cta {
       font-size: 0.82rem;
       font-weight: 500;
@@ -93,19 +111,18 @@
       opacity: 0.9;
     }
 
-    /* Cinematic Full-Height Hero */
+    /* Hero */
     .hero {
       position: relative;
-      min-height: 100vh;
+      min-height: 88vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 7rem 6vw 5rem;
+      padding: 7.5rem 6vw 4.5rem;
     }
 
-    /* Subtle Ambient Spotlight */
     .hero::before {
       content: "";
       position: absolute;
@@ -115,7 +132,7 @@
       width: 60vw;
       max-width: 680px;
       height: 320px;
-      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.14) 0%, rgba(0, 0, 0, 0) 72%);
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.12) 0%, rgba(0, 0, 0, 0) 72%);
       pointer-events: none;
       z-index: 0;
     }
@@ -127,7 +144,7 @@
     }
 
     .eyebrow {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -136,7 +153,7 @@
     }
 
     h1 {
-      font-size: clamp(2.6rem, 6.5vw, 5rem);
+      font-size: clamp(2.6rem, 6.5vw, 4.8rem);
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 1.06;
@@ -147,10 +164,10 @@
     }
 
     .hero-sub {
-      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
       color: var(--muted);
       font-weight: 400;
-      max-width: 580px;
+      max-width: 560px;
       margin: 0 auto 2.5rem;
       line-height: 1.55;
     }
@@ -196,140 +213,201 @@
       transform: translateY(-2px);
     }
 
-    /* Engineering Specs Strip (DJI Key-Metrics Style) */
-    .metrics {
+    /* Portfolio Container */
+    .section-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 5.5rem 6vw;
       border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 4.5rem 6vw;
-      background: var(--surface);
     }
 
-    .metrics-grid {
-      max-width: 980px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.5rem;
-      text-align: center;
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
     }
 
-    .metric-val {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #ffffff 20%, #71717a 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.35rem;
-    }
-
-    .metric-label {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Craft / Capabilities Showcase */
-    .showcase {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 7rem 6vw;
-    }
-
-    .showcase-head {
-      margin-bottom: 4rem;
-    }
-
-    .showcase-head h2 {
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.1;
-      margin-bottom: 0.75rem;
     }
 
-    .showcase-head p {
+    .section-header span {
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 520px;
     }
 
-    .feature-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
+    /* Selected Work Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
     }
 
-    .feature-panel {
-      background: linear-gradient(145deg, #0d0d10 0%, #050506 100%);
+    .work-card {
+      background: linear-gradient(160deg, #0d0d11 0%, #060608 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 2.5rem;
+      overflow: hidden;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
+      flex-direction: column;
       transition: border-color 0.35s ease, transform 0.35s ease;
     }
 
-    .feature-panel:hover {
+    .work-card:hover {
       border-color: rgba(255, 255, 255, 0.22);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
-    .feature-panel h3 {
-      font-size: 1.4rem;
+    .work-preview {
+      height: 210px;
+      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.12), #08080a 75%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .work-preview img {
+      height: 36px;
+      width: auto;
+      opacity: 0.9;
+    }
+
+    .work-preview-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .work-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+      gap: 1.25rem;
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.45rem;
+    }
+
+    .work-body h3 {
+      font-size: 1.25rem;
       font-weight: 600;
       letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
-    .feature-panel p {
+    .work-body p {
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 540px;
+      font-size: 0.93rem;
     }
 
-    .feature-tag {
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    .work-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .work-link:hover {
       color: var(--accent);
-      white-space: nowrap;
     }
 
-    /* =========================================================
-       FUTURE WORK SHOWCASE (Uncomment when ready to add builds)
-       =========================================================
-    <section class="showcase" id="work" style="padding-top: 0;">
-      <div class="showcase-head reveal">
-        <h2>Selected Builds</h2>
-        <p>Production interfaces engineered for speed.</p>
-      </div>
-      <div class="feature-rows">
-        <div class="feature-panel reveal">
-          <div>
-            <h3>Project Name</h3>
-            <p>Brief overview of the build and performance outcome.</p>
-          </div>
-          <a href="#" class="feature-tag" style="text-decoration: none;">View Live &rarr;</a>
-        </div>
-      </div>
-    </section>
-    */
+    /* Placeholder slot for future builds */
+    .work-slot {
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+
+    .work-slot span {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* About & Capabilities Split */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 1.15rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .about-text span {
+      color: var(--muted);
+    }
+
+    .skills-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .skills-list li {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .skills-list li span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
 
     /* Closing Contact */
     .closing {
       text-align: center;
-      padding: 6rem 6vw 7rem;
+      padding: 6rem 6vw 6.5rem;
       border-top: 1px solid var(--border);
       background: radial-gradient(ellipse at bottom, rgba(56, 189, 248, 0.08) 0%, #000000 65%);
     }
 
     .closing h2 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
 
     .closing p {
@@ -338,7 +416,7 @@
       margin-bottom: 2.25rem;
     }
 
-    /* Minimal Footer */
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 2rem 6vw;
@@ -376,8 +454,8 @@
     /* Smooth Scroll-Reveal Animation */
     .reveal {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal.visible {
@@ -385,16 +463,13 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 720px) {
-      .metrics-grid {
+    @media (max-width: 760px) {
+      .nav-links a.link { display: none; }
+      .work-grid,
+      .about-grid {
         grid-template-columns: 1fr;
-        gap: 2rem;
       }
-      .feature-panel {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 1.85rem;
-      }
+      .work-slot { min-height: 220px; }
     }
   </style>
 </head>
@@ -409,92 +484,102 @@
       <span class="nav-divider"></span>
       <span class="nav-name">Namish Maravanthe</span>
     </div>
-    <a class="nav-cta" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20visited%20nisang.in%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">
-      Get in Touch
-    </a>
+    <div class="nav-links">
+      <a href="#work" class="link">Work</a>
+      <a href="#about" class="link">About</a>
+      <a class="nav-cta" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20saw%20your%20portfolio%20at%20nisang.in%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+        Contact
+      </a>
+    </div>
   </nav>
 
-  <!-- Hero Reveal -->
+  <!-- Hero -->
   <section class="hero">
     <div class="hero-content reveal">
-      <p class="eyebrow">Nisang &middot; Bharat Nisang</p>
+      <p class="eyebrow">Frontend &amp; Static Web Design</p>
       <h1>Namish Maravanthe</h1>
       <p class="hero-sub">
-        Precision frontend engineering and static web design. Built for sub-second speed, clean architecture, and zero visual noise.
+        Designing fast, clean static websites and modern frontend interfaces under <strong>Nisang [Bharat Nisang]</strong>.
       </p>
       <div class="hero-actions">
-        <a class="btn-glass btn-light" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20visited%20nisang.in%20and%20would%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener">
-          WhatsApp &rarr;
+        <a class="btn-glass btn-light" href="#work">
+          View Work &darr;
         </a>
-        <a class="btn-glass btn-outline" href="mailto:namish@nisang.in?subject=Project%20Inquiry">
-          namish@nisang.in
+        <a class="btn-glass btn-outline" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20visited%20nisang.in%20and%20would%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener">
+          WhatsApp
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Engineering Metrics -->
-  <section class="metrics">
-    <div class="metrics-grid">
-      <div class="reveal">
-        <div class="metric-val">&lt; 0.4s</div>
-        <div class="metric-label">Target Load Latency</div>
-      </div>
-      <div class="reveal">
-        <div class="metric-val">100%</div>
-        <div class="metric-label">Hand-Crafted Static Code</div>
-      </div>
-      <div class="reveal">
-        <div class="metric-val">Zero</div>
-        <div class="metric-label">Framework Bloat or Server Overhead</div>
+  <!-- Selected Work (Portfolio Section) -->
+  <section class="section-wrap" id="work">
+    <div class="section-header reveal">
+      <h2>Selected Work</h2>
+      <span>01 &mdash; Archive</span>
+    </div>
+
+    <div class="work-grid">
+      <!-- Real Live Project 01: This Site -->
+      <article class="work-card reveal">
+        <div class="work-preview">
+          <img src="assets/Logo.png" alt="Nisang" />
+          <span class="work-preview-label">nisang.in</span>
+        </div>
+        <div class="work-body">
+          <div>
+            <div class="work-meta">
+              <span>Brand &amp; Personal Site</span>
+              <span>2026</span>
+            </div>
+            <h3>Nisang — Personal &amp; Studio Web</h3>
+            <p>Dark-mode static portfolio and brand home built for instant loading, responsive layouts, and direct client inquiries.</p>
+          </div>
+          <a class="work-link" href="https://nisang.in" target="_blank" rel="noopener">
+            Live Site &nearr;
+          </a>
+        </div>
+      </article>
+
+      <!-- Future Project Slot (Replace with Project 02 when ready) -->
+      <div class="work-slot reveal">
+        <span>Project 02</span>
+        <p>Upcoming build &mdash; landing page or web interface.</p>
       </div>
     </div>
   </section>
 
-  <!-- Capabilities -->
-  <section class="showcase">
-    <div class="showcase-head reveal">
-      <h2>Engineered for Clarity.</h2>
-      <p>Every interface is built from the ground up to feel effortless on every screen.</p>
+  <!-- About & Focus -->
+  <section class="section-wrap" id="about">
+    <div class="section-header reveal">
+      <h2>About</h2>
+      <span>02 &mdash; Focus</span>
     </div>
 
-    <div class="feature-rows">
-      <div class="feature-panel reveal">
-        <div>
-          <h3>Static Web Architecture</h3>
-          <p>Lightweight, responsive websites built with pure HTML5 and modern CSS—delivering instant rendering and global CDN readiness.</p>
-        </div>
-        <span class="feature-tag">Core Web</span>
-      </div>
+    <div class="about-grid">
+      <p class="about-text reveal">
+        I’m Namish Maravanthe, building under <strong>Nisang [Bharat Nisang]</strong>. <span>I focus on clean frontend layouts, responsive landing pages, and lightweight static websites that load fast and work reliably without unnecessary complexity.</span>
+      </p>
 
-      <div class="feature-panel reveal">
-        <div>
-          <h3>Product &amp; Launch Pages</h3>
-          <p>Dark-mode, high-contrast landing pages crafted to present products and brands with cinematic focus and clean typography.</p>
-        </div>
-        <span class="feature-tag">Frontend UI</span>
-      </div>
-
-      <div class="feature-panel reveal">
-        <div>
-          <h3>Interactive Client Interfaces</h3>
-          <p>Custom vanilla JavaScript tools, filters, and data views that run directly in the browser with zero lag.</p>
-        </div>
-        <span class="feature-tag">JavaScript</span>
-      </div>
+      <ul class="skills-list reveal">
+        <li>Static Business Websites <span>HTML / CSS</span></li>
+        <li>Product &amp; Launch Pages <span>Responsive UI</span></li>
+        <li>Interactive Web Tools <span>JavaScript</span></li>
+        <li>Static Deployment &amp; Domains <span>GitHub / DNS</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- Closing CTA -->
-  <section class="closing">
+  <!-- Closing Contact -->
+  <section class="closing" id="contact">
     <div class="reveal">
-      <h2>Ready when you are.</h2>
-      <p>Direct communication. Fast turnaround. Built under Nisang.</p>
+      <h2>Have a project in mind?</h2>
+      <p>Message directly on WhatsApp or send an email.</p>
       <div class="hero-actions">
-        <a class="btn-glass btn-light" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20let%27s%20talk%20about%20a%20project." target="_blank" rel="noopener">
+        <a class="btn-glass btn-light" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20let%27s%20talk%20about%20a%20website%20project." target="_blank" rel="noopener">
           +91 96062 40543
         </a>
-        <a class="btn-glass btn-outline" href="mailto:namish@nisang.in">
+        <a class="btn-glass btn-outline" href="mailto:namish@nisang.in?subject=Project%20Inquiry">
           namish@nisang.in
         </a>
       </div>
