@@ -7,55 +7,6 @@
   <meta name="description" content="Portfolio of Namish Maravanthe — Frontend and static website design under Nisang™ [Bharat Nisang™]." />
   <link rel="icon" type="image/png" href="assets/Logo.png" />
   <style>
-    /* Lock wrapper to the largest viewport height so Chrome's URL bar never shifts it */
-.bg-logo-stage {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh; /* Ignores mobile address bar show/hide */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-  transform: translate3d(0, 0, 0); /* Forces GPU hardware acceleration */
-}
-
-.bg-floating-logo {
-  width: min(55vw, 520px);
-  height: auto;
-  opacity: 0.045;
-  user-select: none;
-  will-change: transform;
-  animation: ambientFloat 14s ease-in-out infinite;
-}
-
-@keyframes ambientFloat {
-  0%, 100% {
-    transform: translate3d(0, -10px, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(0, 10px, 0) scale(1.03);
-  }
-}
-
-/* Keep page content layered above */
-nav,
-.hero,
-.section-wrap,
-.closing,
-footer {
-  position: relative;
-  z-index: 1;
-}
-
-@media (max-width: 760px) {
-  .bg-floating-logo {
-    width: 75vw;
-  }
-}
     :root {
       --bg: #000000;
       --surface: #0a0a0c;
@@ -81,44 +32,53 @@ footer {
     }
 
     body {
-      overflow-x: hidden;
+      overflow-x: clip;
       line-height: 1.5;
       position: relative;
     }
 
-    /* Ambient Floating Background Logo */
+    /* Full-page backdrop track so fixed-viewport address bar jitter cannot hit the logo */
+    .bg-logo-track {
+      position: relative;
+      width: 100%;
+      min-height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-logo-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
     .bg-floating-logo {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
       width: min(55vw, 520px);
       height: auto;
       opacity: 0.045;
-      pointer-events: none;
-      z-index: 0;
       user-select: none;
-      filter: drop-shadow(0 0 60px rgba(56, 189, 248, 0.25));
+      will-change: transform;
       animation: ambientFloat 14s ease-in-out infinite;
     }
 
     @keyframes ambientFloat {
       0%, 100% {
-        transform: translate(-50%, -52%) scale(1) rotate(0deg);
+        transform: translate3d(0, -10px, 0) scale(1);
       }
       50% {
-        transform: translate(-50%, -48%) scale(1.04) rotate(1.5deg);
+        transform: translate3d(0, 10px, 0) scale(1.03);
       }
     }
 
-    /* Keep page sections layered above the background watermark */
-    nav,
-    .hero,
-    .section-wrap,
-    .closing,
-    footer {
+    /* Pull page sections over the backdrop track */
+    .page-content {
       position: relative;
       z-index: 1;
+      margin-top: -100svh;
     }
 
     /* Translucent Floating Top Bar */
@@ -198,6 +158,7 @@ footer {
 
     /* Hero */
     .hero {
+      position: relative;
       min-height: 88vh;
       display: flex;
       flex-direction: column;
@@ -598,150 +559,156 @@ footer {
       }
       .work-slot { min-height: 220px; }
       .footer-right { align-items: flex-start; }
-      .bg-floating-logo { width: 78vw; }
+      .bg-floating-logo { width: 75vw; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Ambient Floating Background Logo -->
-  <img src="assets/Logo.png" alt="" aria-hidden="true" class="bg-floating-logo" />
-
-  <!-- Floating Glass Nav -->
-  <nav>
-    <div class="nav-left">
-      <a href="https://nisang.in" aria-label="Nisang™">
-        <img src="assets/Logo.png" alt="Nisang™" class="logo-raw" />
-      </a>
-      <span class="nav-divider"></span>
-      <span class="nav-name">Namish Maravanthe</span>
+  <!-- Sticky Backdrop Track for Floating Logo -->
+  <div class="bg-logo-track" aria-hidden="true">
+    <div class="bg-logo-sticky">
+      <img src="assets/Logo.png" alt="" class="bg-floating-logo" />
     </div>
-    <div class="nav-links">
-      <a href="#work" class="link">Work</a>
-      <a href="#about" class="link">About</a>
-      <a class="nav-cta" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20saw%20your%20portfolio%20at%20nisang.in%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">
-        Contact
-      </a>
-    </div>
-  </nav>
+  </div>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-content reveal">
-      <p class="eyebrow">Frontend &amp; Static Web Design</p>
-      <h1>Namish Maravanthe</h1>
-      <p class="hero-sub">
-        Designing fast, clean static websites and modern frontend interfaces under <strong>Nisang™ [Bharat Nisang™]</strong>.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-glass btn-light" href="#work">
-          View Work &darr;
+  <div class="page-content">
+    <!-- Floating Glass Nav -->
+    <nav>
+      <div class="nav-left">
+        <a href="https://nisang.in" aria-label="Nisang™">
+          <img src="assets/Logo.png" alt="Nisang™" class="logo-raw" />
         </a>
-        <a class="btn-glass btn-outline" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20visited%20nisang.in%20and%20would%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener">
-          WhatsApp
+        <span class="nav-divider"></span>
+        <span class="nav-name">Namish Maravanthe</span>
+      </div>
+      <div class="nav-links">
+        <a href="#work" class="link">Work</a>
+        <a href="#about" class="link">About</a>
+        <a class="nav-cta" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20saw%20your%20portfolio%20at%20nisang.in%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+          Contact
         </a>
       </div>
-    </div>
-  </section>
+    </nav>
 
-  <!-- Selected Work (Portfolio Section) -->
-  <section class="section-wrap" id="work">
-    <div class="section-header reveal">
-      <h2>Selected Work</h2>
-      <span>01 &mdash; Archive</span>
-    </div>
-
-    <div class="work-grid">
-      <!-- Real Live Project 01: This Site -->
-      <article class="work-card reveal">
-        <div class="work-preview">
-          <img src="assets/Logo.png" alt="Nisang™" />
-          <span class="work-preview-label">nisang.in</span>
-        </div>
-        <div class="work-body">
-          <div>
-            <div class="work-meta">
-              <span>Brand &amp; Personal Site</span>
-              <span>2026</span>
-            </div>
-            <h3>Nisang™ — Personal &amp; Studio Web</h3>
-            <p>Dark-mode static portfolio and brand home built for instant loading, responsive layouts, and direct client inquiries.</p>
-          </div>
-          <a class="work-link" href="https://nisang.in" target="_blank" rel="noopener">
-            Live Site &nearr;
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Frontend &amp; Static Web Design</p>
+        <h1>Namish Maravanthe</h1>
+        <p class="hero-sub">
+          Designing fast, clean static websites and modern frontend interfaces under <strong>Nisang™ [Bharat Nisang™]</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-glass btn-light" href="#work">
+            View Work &darr;
+          </a>
+          <a class="btn-glass btn-outline" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20visited%20nisang.in%20and%20would%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener">
+            WhatsApp
           </a>
         </div>
-      </article>
-
-      <!-- Future Project Slot (Replace with Project 02 when ready) -->
-      <div class="work-slot reveal">
-        <span>Project 02</span>
-        <p>Upcoming build &mdash; landing page or web interface.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About & Focus -->
-  <section class="section-wrap" id="about">
-    <div class="section-header reveal">
-      <h2>About</h2>
-      <span>02 &mdash; Focus</span>
-    </div>
-
-    <div class="about-grid">
-      <p class="about-text reveal">
-        I’m Namish Maravanthe, building under <strong>Nisang™ [Bharat Nisang™]</strong> based in Kundapura, Karnataka. <span>I focus on clean frontend layouts, responsive landing pages, and lightweight static websites that load fast and work reliably without unnecessary complexity.</span>
-      </p>
-
-      <ul class="skills-list reveal">
-        <li>Static Business Websites <span>HTML / CSS</span></li>
-        <li>Product &amp; Launch Pages <span>Responsive UI</span></li>
-        <li>Interactive Web Tools <span>JavaScript</span></li>
-        <li>Static Deployment &amp; Domains <span>GitHub / DNS</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Closing Contact -->
-  <section class="closing" id="contact">
-    <div class="reveal">
-      <h2>Have a project in mind?</h2>
-      <p>Message directly on WhatsApp or send an email.</p>
-      <div class="hero-actions">
-        <a class="btn-glass btn-light" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20let%27s%20talk%20about%20a%20website%20project." target="_blank" rel="noopener">
-          +91 96062 40543
-        </a>
-        <a class="btn-glass btn-outline" href="mailto:namish@nisang.in?subject=Project%20Inquiry">
-          namish@nisang.in
-        </a>
+    <!-- Selected Work (Portfolio Section) -->
+    <section class="section-wrap" id="work">
+      <div class="section-header reveal">
+        <h2>Selected Work</h2>
+        <span>01 &mdash; Archive</span>
       </div>
-      <div class="contact-details">
-        Proprietor &amp; Billing Contact: <strong>Vimala Udaya Billava</strong> &middot;
-        <a href="mailto:vimala_ub@yahoo.co.in?subject=Nisang%20Billing%20%26%20Inquiry">vimala_ub@yahoo.co.in</a> &middot;
-        Kundapura, Karnataka, India
-      </div>
-    </div>
-  </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-left">
-      <div class="footer-brand">
-        <img src="assets/Logo.png" alt="Nisang™" class="footer-logo" />
-        <span>&copy; 2026 Nisang™ [Bharat Nisang™] &middot; Designed by Namish Maravanthe</span>
+      <div class="work-grid">
+        <!-- Real Live Project 01: This Site -->
+        <article class="work-card reveal">
+          <div class="work-preview">
+            <img src="assets/Logo.png" alt="Nisang™" />
+            <span class="work-preview-label">nisang.in</span>
+          </div>
+          <div class="work-body">
+            <div>
+              <div class="work-meta">
+                <span>Brand &amp; Personal Site</span>
+                <span>2026</span>
+              </div>
+              <h3>Nisang™ — Personal &amp; Studio Web</h3>
+              <p>Dark-mode static portfolio and brand home built for instant loading, responsive layouts, and direct client inquiries.</p>
+            </div>
+            <a class="work-link" href="https://nisang.in" target="_blank" rel="noopener">
+              Live Site &nearr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Future Project Slot (Replace with Project 02 when ready) -->
+        <div class="work-slot reveal">
+          <span>Project 02</span>
+          <p>Upcoming build &mdash; landing page or web interface.</p>
+        </div>
       </div>
-      <div class="footer-legal">
-        Proprietor: Vimala Udaya Billava &middot; <a href="mailto:vimala_ub@yahoo.co.in">vimala_ub@yahoo.co.in</a> &middot; Kundapura, Udupi Dist., Karnataka, India
+    </section>
+
+    <!-- About & Focus -->
+    <section class="section-wrap" id="about">
+      <div class="section-header reveal">
+        <h2>About</h2>
+        <span>02 &mdash; Focus</span>
       </div>
-    </div>
-    <div class="footer-right">
-      <a href="https://nisang.in">nisang.in</a>
-      <span>Kundapura, Karnataka</span>
-      <!-- FUTURE SOCIAL LINKS
-      <a href="https://github.com/namisang" target="_blank" rel="noopener">GitHub</a>
-      -->
-    </div>
-  </footer>
+
+      <div class="about-grid">
+        <p class="about-text reveal">
+          I’m Namish Maravanthe, building under <strong>Nisang™ [Bharat Nisang™]</strong> based in Kundapura, Karnataka. <span>I focus on clean frontend layouts, responsive landing pages, and lightweight static websites that load fast and work reliably without unnecessary complexity.</span>
+        </p>
+
+        <ul class="skills-list reveal">
+          <li>Static Business Websites <span>HTML / CSS</span></li>
+          <li>Product &amp; Launch Pages <span>Responsive UI</span></li>
+          <li>Interactive Web Tools <span>JavaScript</span></li>
+          <li>Static Deployment &amp; Domains <span>GitHub / DNS</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Closing Contact -->
+    <section class="closing" id="contact">
+      <div class="reveal">
+        <h2>Have a project in mind?</h2>
+        <p>Message directly on WhatsApp or send an email.</p>
+        <div class="hero-actions">
+          <a class="btn-glass btn-light" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20let%27s%20talk%20about%20a%20website%20project." target="_blank" rel="noopener">
+            +91 96062 40543
+          </a>
+          <a class="btn-glass btn-outline" href="mailto:namish@nisang.in?subject=Project%20Inquiry">
+            namish@nisang.in
+          </a>
+        </div>
+        <div class="contact-details">
+          Proprietor &amp; Billing Contact: <strong>Vimala Udaya Billava</strong> &middot;
+          <a href="mailto:vimala_ub@yahoo.co.in?subject=Nisang%20Billing%20%26%20Inquiry">vimala_ub@yahoo.co.in</a> &middot;
+          Kundapura, Karnataka, India
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-brand">
+          <img src="assets/Logo.png" alt="Nisang™" class="footer-logo" />
+          <span>&copy; 2026 Nisang™ [Bharat Nisang™] &middot; Designed by Namish Maravanthe</span>
+        </div>
+        <div class="footer-legal">
+          Proprietor: Vimala Udaya Billava &middot; <a href="mailto:vimala_ub@yahoo.co.in">vimala_ub@yahoo.co.in</a> &middot; Kundapura, Udupi Dist., Karnataka, India
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="https://nisang.in">nisang.in</a>
+        <span>Kundapura, Karnataka</span>
+        <!-- FUTURE SOCIAL LINKS
+        <a href="https://github.com/namisang" target="_blank" rel="noopener">GitHub</a>
+        -->
+      </div>
+    </footer>
+  </div>
 
   <!-- Smooth Reveal Script -->
   <script>
