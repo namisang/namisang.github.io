@@ -416,29 +416,67 @@
       margin-bottom: 2.25rem;
     }
 
+    .contact-details {
+      margin-top: 2rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-details a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .contact-details a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2rem 6vw;
+      padding: 2.25rem 6vw;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.25rem;
       font-size: 0.82rem;
       color: var(--muted);
     }
 
     .footer-left {
       display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer-brand {
+      display: flex;
       align-items: center;
       gap: 0.75rem;
+      color: var(--text);
     }
 
     .footer-logo {
       height: 18px;
       width: auto;
       opacity: 0.85;
+    }
+
+    .footer-legal {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35rem;
     }
 
     footer a {
@@ -470,6 +508,7 @@
         grid-template-columns: 1fr;
       }
       .work-slot { min-height: 220px; }
+      .footer-right { align-items: flex-start; }
     }
   </style>
 </head>
@@ -558,7 +597,7 @@
 
     <div class="about-grid">
       <p class="about-text reveal">
-        I’m Namish Maravanthe, building under <strong>Nisang [Bharat Nisang]</strong>. <span>I focus on clean frontend layouts, responsive landing pages, and lightweight static websites that load fast and work reliably without unnecessary complexity.</span>
+        I’m Namish Maravanthe, building under <strong>Nisang [Bharat Nisang]</strong> based in Kundapura, Karnataka. <span>I focus on clean frontend layouts, responsive landing pages, and lightweight static websites that load fast and work reliably without unnecessary complexity.</span>
       </p>
 
       <ul class="skills-list reveal">
@@ -583,19 +622,30 @@
           namish@nisang.in
         </a>
       </div>
+      <div class="contact-details">
+        Proprietor &amp; Billing Contact: <strong>Vimala Udaya Billava</strong> &middot;
+        <a href="mailto:vimala_ub@yahoo.co.in?subject=Nisang%20Billing%20%26%20Inquiry">vimala_ub@yahoo.co.in</a> &middot;
+        Kundapura, Karnataka, India
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
     <div class="footer-left">
-      <img src="assets/Logo.png" alt="Nisang" class="footer-logo" />
-      <span>&copy; 2026 Namish Maravanthe &middot; Nisang [Bharat Nisang]</span>
+      <div class="footer-brand">
+        <img src="assets/Logo.png" alt="Nisang" class="footer-logo" />
+        <span>&copy; 2026 Nisang [Bharat Nisang] &middot; Designed by Namish Maravanthe</span>
+      </div>
+      <div class="footer-legal">
+        Proprietor: Vimala Udaya Billava &middot; <a href="mailto:vimala_ub@yahoo.co.in">vimala_ub@yahoo.co.in</a> &middot; Kundapura, Udupi Dist., Karnataka, India
+      </div>
     </div>
-    <div>
+    <div class="footer-right">
       <a href="https://nisang.in">nisang.in</a>
+      <span>Kundapura, Karnataka</span>
       <!-- FUTURE SOCIAL LINKS
-      &nbsp;&middot;&nbsp; <a href="https://github.com/namisang" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/namisang" target="_blank" rel="noopener">GitHub</a>
       -->
     </div>
   </footer>
