@@ -37,31 +37,28 @@
       position: relative;
     }
 
-    /* Full-page backdrop track using percentage heights so Chrome address bar resizing does not jump */
+    /* Full-height flow backdrop track */
     .bg-logo-track {
-      position: absolute;
-      inset: 0;
+      position: relative;
       width: 100%;
-      height: 100%;
       pointer-events: none;
       z-index: 0;
     }
 
     .bg-logo-sticky {
       position: sticky;
-      top: 12%;
+      top: 18vh;
       width: 100%;
-      height: 76%;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: visible;
+      padding: 4rem 0;
     }
 
     .bg-floating-logo {
       width: min(46vw, 420px);
       height: auto;
-      opacity: 0.05;
+      opacity: 0.07;
       user-select: none;
       will-change: transform;
       animation: logoDriftAcross 24s ease-in-out infinite;
@@ -69,26 +66,27 @@
 
     @keyframes logoDriftAcross {
       0% {
-        transform: translate3d(-16vw, -6%, 0) scale(0.96) rotate(-2deg);
+        transform: translate3d(-16vw, -12px, 0) scale(0.96) rotate(-2deg);
       }
       25% {
-        transform: translate3d(14vw, 10%, 0) scale(1.03) rotate(2deg);
+        transform: translate3d(14vw, 18px, 0) scale(1.03) rotate(2deg);
       }
       50% {
-        transform: translate3d(18vw, -12%, 0) scale(1) rotate(1deg);
+        transform: translate3d(18vw, -20px, 0) scale(1) rotate(1deg);
       }
       75% {
-        transform: translate3d(-12vw, 12%, 0) scale(1.04) rotate(-2.5deg);
+        transform: translate3d(-12vw, 22px, 0) scale(1.04) rotate(-2.5deg);
       }
       100% {
-        transform: translate3d(-16vw, -6%, 0) scale(0.96) rotate(-2deg);
+        transform: translate3d(-16vw, -12px, 0) scale(0.96) rotate(-2deg);
       }
     }
 
-    /* Keep page sections layered cleanly above the drifting logo */
+    /* Pull page content up so it sits over the backdrop track */
     .page-content {
       position: relative;
       z-index: 1;
+      margin-top: calc(-1 * var(--track-height, 100%));
     }
 
     /* Translucent Floating Top Bar */
@@ -575,14 +573,13 @@
 </head>
 <body>
 
-  <!-- Drifting Backdrop Track (no vh units so mobile Chrome address bar cannot jump it) -->
-  <div class="bg-logo-track" aria-hidden="true">
+  <div class="bg-logo-track" id="bgLogoTrack" aria-hidden="true">
     <div class="bg-logo-sticky">
       <img src="assets/Logo.png" alt="" class="bg-floating-logo" />
     </div>
   </div>
 
-  <div class="page-content">
+  <div class="page-content" id="pageContent">
     <!-- Floating Glass Nav -->
     <nav>
       <div class="nav-left">
@@ -720,8 +717,24 @@
     </footer>
   </div>
 
-  <!-- Smooth Reveal Script -->
+  <!-- Sync backdrop track height to page height + Smooth Reveal -->
   <script>
+    const track = document.getElementById('bgLogoTrack');
+    const content = document.getElementById('pageContent');
+
+    function syncTrackHeight() {
+      if (!track || !content) return;
+      const h = content.offsetHeight;
+      track.style.height = h + 'px';
+      content.style.marginTop = -h + 'px';
+    }
+
+    window.addEventListener('load', syncTrackHeight);
+    window.addEventListener('resize', syncTrackHeight);
+    if ('ResizeObserver' in window && content) {
+      new ResizeObserver(syncTrackHeight).observe(content);
+    }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
