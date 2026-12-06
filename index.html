@@ -34,6 +34,42 @@
     body {
       overflow-x: hidden;
       line-height: 1.5;
+      position: relative;
+    }
+
+    /* Ambient Floating Background Logo */
+    .bg-floating-logo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(55vw, 520px);
+      height: auto;
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      filter: drop-shadow(0 0 60px rgba(56, 189, 248, 0.25));
+      animation: ambientFloat 14s ease-in-out infinite;
+    }
+
+    @keyframes ambientFloat {
+      0%, 100% {
+        transform: translate(-50%, -52%) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translate(-50%, -48%) scale(1.04) rotate(1.5deg);
+      }
+    }
+
+    /* Keep page sections layered above the background watermark */
+    nav,
+    .hero,
+    .section-wrap,
+    .closing,
+    footer {
+      position: relative;
+      z-index: 1;
     }
 
     /* Translucent Floating Top Bar */
@@ -113,7 +149,6 @@
 
     /* Hero */
     .hero {
-      position: relative;
       min-height: 88vh;
       display: flex;
       flex-direction: column;
@@ -250,7 +285,9 @@
     }
 
     .work-card {
-      background: linear-gradient(160deg, #0d0d11 0%, #060608 100%);
+      background: linear-gradient(160deg, rgba(13, 13, 17, 0.88) 0%, rgba(6, 6, 8, 0.92) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
@@ -266,7 +303,7 @@
 
     .work-preview {
       height: 210px;
-      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.12), #08080a 75%);
+      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.12), rgba(8, 8, 10, 0.85) 75%);
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -348,6 +385,9 @@
       text-align: center;
       padding: 2rem;
       color: var(--muted);
+      background: rgba(10, 10, 12, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .work-slot span {
@@ -400,7 +440,7 @@
       text-align: center;
       padding: 6rem 6vw 6.5rem;
       border-top: 1px solid var(--border);
-      background: radial-gradient(ellipse at bottom, rgba(56, 189, 248, 0.08) 0%, #000000 65%);
+      background: radial-gradient(ellipse at bottom, rgba(56, 189, 248, 0.08) 0%, rgba(0, 0, 0, 0.75) 65%);
     }
 
     .closing h2 {
@@ -509,10 +549,14 @@
       }
       .work-slot { min-height: 220px; }
       .footer-right { align-items: flex-start; }
+      .bg-floating-logo { width: 78vw; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Ambient Floating Background Logo -->
+  <img src="assets/Logo.png" alt="" aria-hidden="true" class="bg-floating-logo" />
 
   <!-- Floating Glass Nav -->
   <nav>
