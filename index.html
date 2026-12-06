@@ -7,6 +7,55 @@
   <meta name="description" content="Portfolio of Namish Maravanthe — Frontend and static website design under Nisang™ [Bharat Nisang™]." />
   <link rel="icon" type="image/png" href="assets/Logo.png" />
   <style>
+    /* Lock wrapper to the largest viewport height so Chrome's URL bar never shifts it */
+.bg-logo-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh; /* Ignores mobile address bar show/hide */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0); /* Forces GPU hardware acceleration */
+}
+
+.bg-floating-logo {
+  width: min(55vw, 520px);
+  height: auto;
+  opacity: 0.045;
+  user-select: none;
+  will-change: transform;
+  animation: ambientFloat 14s ease-in-out infinite;
+}
+
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translate3d(0, -10px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) scale(1.03);
+  }
+}
+
+/* Keep page content layered above */
+nav,
+.hero,
+.section-wrap,
+.closing,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  .bg-floating-logo {
+    width: 75vw;
+  }
+}
     :root {
       --bg: #000000;
       --surface: #0a0a0c;
