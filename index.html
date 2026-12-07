@@ -124,9 +124,13 @@
     .aside-number{font:11px var(--mono);color:var(--acid)}
     .aside-title{font-size:clamp(26px,3vw,42px);line-height:1.05;letter-spacing:-.06em;max-width:280px}
     .project-aside p{font-size:13px;color:var(--muted);line-height:1.8;max-width:300px}
-    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:10vw;align-items:start}
-    .about-heading{font-size:clamp(42px,6vw,82px);line-height:.96;letter-spacing:-.075em;margin:0;font-weight:600}
-    .about-copy{max-width:650px}
+    .about-grid{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);gap:clamp(38px,7vw,100px);align-items:start}
+    .about-portrait{position:relative;margin:0;overflow:hidden;aspect-ratio:1.12/1;border:1px solid var(--line);background:#171b1e}
+    .about-portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top}
+    .about-portrait figcaption{position:absolute;left:17px;bottom:15px;padding:7px 10px;background:rgba(8,10,12,.78);border:1px solid rgba(235,243,242,.16);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#e7ece9}
+    .about-main{min-width:0}
+    .about-heading{font-size:clamp(42px,6vw,82px);line-height:.96;letter-spacing:-.075em;margin:0 0 30px;font-weight:600}
+    .about-copy{max-width:700px}
     .about-copy>p{font-size:clamp(17px,2vw,23px);line-height:1.7;color:#c0c9c7;margin:0}
     .about-copy strong{color:var(--ink);font-weight:600}
     .about-details{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;padding-top:23px;border-top:1px solid var(--line)}
@@ -163,37 +167,101 @@
       .orbit{width:min(70vw,420px)}
       .work-layout{grid-template-columns:1fr}
       .project-aside{min-height:240px}
-      .about-grid{grid-template-columns:1fr;gap:35px}
+      .about-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+      .about-portrait{width:min(100%,520px);aspect-ratio:1.12/1}
       .contact-grid{grid-template-columns:1fr;gap:45px}
     }
+    /* Tablet and phone refinements */
+    @media(max-width:850px){
+      .hero{padding-top:126px}
+      .hero-grid{gap:12px}
+      .hero-art{min-height:370px}
+      .art-label{right:3%}
+      .section-top{align-items:flex-start}
+      .index{padding-top:8px;text-align:right}
+      .about-grid{gap:34px}
+      .about-portrait{width:min(100%,560px);margin-inline:auto}
+      .contact-grid{gap:42px}
+    }
     @media(max-width:600px){
-      :root{--gutter:22px}
-      .site-nav{height:66px}
-      .brand img{width:29px;height:29px}
-      .nav-right{gap:16px}
-      .nav-right a{font-size:11px}
-      .nav-right a:nth-child(2){display:none}
-      .nav-right .nav-contact{padding:9px 12px}
-      .hero{padding:125px 0 60px}
-      h1{font-size:clamp(57px,15vw,88px)}
-      .hero-art{min-height:340px}
-      .device{width:58%}
-      .hero-foot{margin-top:35px;gap:14px;flex-wrap:wrap}
-      .hero-foot span+span::before{margin-right:14px}
-      section.content-section,.contact-section{padding:85px 0}
-      .section-top{margin-bottom:32px}
-      .project-visual{min-height:260px}
-      .project-window{height:170px;width:78%}
-      .project-caption{grid-template-columns:1fr;padding:21px}
+      :root{--gutter:18px}
+      .site-nav{height:64px}
+      .brand{gap:8px}
+      .brand img{width:28px;height:28px}
+      .brand-name{font-size:12px}
+      .brand-sub{font-size:8px;letter-spacing:.07em}
+      .nav-right{gap:clamp(9px,3vw,16px)}
+      .nav-right a{font-size:10px}
+      .nav-right a:nth-child(3){display:none}
+      .nav-right .nav-contact{padding:9px 10px;white-space:nowrap}
+      .nav-contact span{padding-left:5px}
+      .hero{padding:112px 0 48px;min-height:0}
+      .hero-grid{grid-template-columns:minmax(0,1fr);gap:4px}
+      .availability{font-size:9px;margin-bottom:22px}
+      .eyebrow{font-size:9px;line-height:1.6}
+      h1{font-size:clamp(49px,13.6vw,78px);line-height:.94;letter-spacing:-.075em;margin-bottom:22px}
+      .hero-lede{font-size:15px;line-height:1.75;margin-bottom:25px}
+      .actions{display:grid;grid-template-columns:1fr;gap:10px}
+      .button{width:100%;min-height:48px;justify-content:space-between;padding-inline:16px}
+      .hero-foot{margin-top:27px;gap:9px 13px;font-size:9px;line-height:1.6}
+      .hero-foot span+span::before{margin-right:12px}
+      .hero-art{min-height:300px;margin-top:4px;width:100%}
+      .device{width:min(58%,245px);padding:9px}
+      .device-screen{padding:14px}
+      .orbit{width:min(76vw,330px)}
+      .art-cross{left:9%;top:13%;transform:scale(.8)}
+      .art-label{font-size:8px;right:1%;bottom:10%}
+      .scroll-cue{display:none}
+      section.content-section,.contact-section{padding:72px 0}
+      .section-top{display:block;margin-bottom:28px}
+      .section-top h2{font-size:clamp(38px,10vw,58px);margin-top:14px}
+      .index{display:block;text-align:left;margin-top:15px;font-size:9px}
+      .work-layout{gap:12px}
+      .project-visual{min-height:225px}
+      .project-window{height:150px;width:82%;padding:9px}
+      .project-caption{grid-template-columns:minmax(0,1fr);gap:16px;padding:19px}
+      .project-caption h3{font-size:20px}
+      .project-caption p{font-size:12px}
       .project-caption .text-link{justify-self:start}
-      .project-aside{padding:24px;min-height:220px}
-      .about-details{grid-template-columns:1fr;gap:20px;margin-top:32px}
-      .skills-grid{grid-template-columns:1fr}
-      .skill{min-height:0;padding:24px}
+      .project-aside{padding:21px;min-height:210px;gap:22px}
+      .aside-title{font-size:30px}
+      .about-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+      .about-portrait{width:100%;max-width:480px;aspect-ratio:1/1}
+      .about-portrait img{height:112%;object-fit:cover;object-position:center top}
+      .about-portrait figcaption{left:12px;bottom:12px;font-size:8px}
+      .about-heading{font-size:clamp(40px,11vw,62px);margin-bottom:22px}
+      .about-copy>p{font-size:16px;line-height:1.75}
+      .about-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:28px;padding-top:19px}
+      .detail-value{font-size:11px;overflow-wrap:anywhere}
+      .skills-grid{grid-template-columns:minmax(0,1fr)}
+      .skill{min-height:0;padding:22px}
       .skill+.skill{border-left:0;border-top:1px solid var(--line)}
-      .skill h3{margin:20px 0 10px}
-      .contact-title{font-size:clamp(54px,15vw,82px)}
-      .footer-inner{align-items:flex-start;flex-direction:column}
+      .skill h3{margin:17px 0 9px;font-size:19px}
+      .skill p{font-size:12px}
+      .contact-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+      .contact-title{font-size:clamp(50px,13.5vw,76px);margin:17px 0 20px}
+      .contact-copy{font-size:13px}
+      .contact-row{gap:12px;padding:17px 0;font-size:12px}
+      .contact-row span{overflow-wrap:anywhere}
+      .contact-row small{font-size:8px;white-space:nowrap}
+      .legal{font-size:10px;overflow-wrap:anywhere}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
+      .footer-brand{align-items:flex-start;font-size:10px;line-height:1.6}
+      .footer-note{font-size:8px}
+    }
+    @media(max-width:380px){
+      :root{--gutter:16px}
+      .brand-sub{display:none}
+      .nav-right{gap:9px}
+      .nav-right a{font-size:9px}
+      .nav-right .nav-contact{padding:8px}
+      h1{font-size:clamp(46px,13.2vw,58px)}
+      .hero-art{min-height:270px}
+      .about-details{grid-template-columns:1fr 1fr}
+      .contact-row{font-size:11px}
+    }
+    @media(hover:none){
+      .button:hover{transform:none}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -287,16 +355,20 @@
 
     <section class="content-section" id="about">
       <div class="wrap about-grid">
-        <div class="reveal">
+        <figure class="about-portrait reveal">
+          <img src="assets/namish.jpg" alt="Namish Maravanthe, founder of Nisang">
+          <figcaption>Behind Nisang™</figcaption>
+        </figure>
+        <div class="about-main reveal">
           <p class="eyebrow">A little context</p>
           <h2 class="about-heading">Small details.<br>Clear intent.</h2>
-        </div>
-        <div class="about-copy reveal">
-          <p>I’m <strong>Namish Maravanthe</strong>, building under <strong>Nisang™ [Bharat Nisang™]</strong> from Kundapura, Karnataka. My focus is on clean frontend layouts, responsive landing pages and lightweight static websites — digital experiences that feel considered and work reliably, without unnecessary complexity.</p>
-          <div class="about-details">
+          <div class="about-copy">
+            <p>I’m <strong>Namish Maravanthe</strong>, building under <strong>Nisang™ [Bharat Nisang™]</strong> from Kundapura, Karnataka. My focus is on clean frontend layouts, responsive landing pages and lightweight static websites — digital experiences that feel considered and work reliably, without unnecessary complexity.</p>
+            <div class="about-details">
             <div><div class="detail-label">Based in</div><div class="detail-value">Kundapura, Karnataka</div></div>
             <div><div class="detail-label">Focus</div><div class="detail-value">Frontend &amp; static web</div></div>
             <div><div class="detail-label">Studio</div><div class="detail-value">Nisang™</div></div>
+            </div>
           </div>
         </div>
       </div>
