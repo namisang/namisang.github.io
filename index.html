@@ -32,44 +32,8 @@
     }
 
     body {
-      overflow-x: hidden;
+      overflow-x: clip;
       line-height: 1.5;
-      position: relative;
-    }
-
-    /* Ambient Floating Background Logo */
-    .bg-floating-logo {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(55vw, 520px);
-      height: auto;
-      opacity: 0.045;
-      pointer-events: none;
-      z-index: 0;
-      user-select: none;
-      filter: drop-shadow(0 0 60px rgba(56, 189, 248, 0.25));
-      animation: ambientFloat 14s ease-in-out infinite;
-    }
-
-    @keyframes ambientFloat {
-      0%, 100% {
-        transform: translate(-50%, -52%) scale(1) rotate(0deg);
-      }
-      50% {
-        transform: translate(-50%, -48%) scale(1.04) rotate(1.5deg);
-      }
-    }
-
-    /* Keep page sections layered above the background watermark */
-    nav,
-    .hero,
-    .section-wrap,
-    .closing,
-    footer {
-      position: relative;
-      z-index: 1;
     }
 
     /* Translucent Floating Top Bar */
@@ -149,6 +113,7 @@
 
     /* Hero */
     .hero {
+      position: relative;
       min-height: 88vh;
       display: flex;
       flex-direction: column;
@@ -248,6 +213,111 @@
       transform: translateY(-2px);
     }
 
+    /* Scroll Sequence: New Backdrop + Sensor Appears -> Text Stays -> Text Floats Away */
+    .sequence-track {
+      position: relative;
+      height: 240vh;
+      border-top: 1px solid var(--border);
+      background: #000000;
+    }
+
+    .sequence-sticky {
+      position: sticky;
+      top: 0;
+      height: 100%;
+      max-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0 6vw;
+    }
+
+    .sequence-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 52%, rgba(56, 189, 248, 0.16), rgba(0, 0, 0, 0.96) 68%),
+        #000000;
+      opacity: var(--bg-opacity, 0);
+      pointer-events: none;
+    }
+
+    .sensor-core {
+      position: relative;
+      width: min(320px, 68vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 26px;
+      background: #05070a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 0 80px rgba(56, 189, 248, calc(var(--bg-opacity, 0) * 0.25)),
+        inset 0 0 40px rgba(56, 189, 248, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: var(--bg-opacity, 0);
+      transform: scale(calc(0.92 + var(--bg-opacity, 0) * 0.08));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sensor-lens {
+      width: 68%;
+      height: 68%;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(125, 211, 252, 0.55), rgba(14, 165, 233, 0.25) 50%, rgba(8, 15, 26, 0.95) 85%);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sensor-lens img {
+      width: 44%;
+      height: auto;
+      opacity: 0.75;
+    }
+
+    .sequence-text {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      text-align: center;
+      opacity: var(--text-opacity, 0);
+      transform: translate3d(
+        var(--text-x, 0px),
+        var(--text-y, 24px),
+        0
+      ) scale(var(--text-scale, 1));
+      will-change: transform, opacity;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
+    }
+
+    .sequence-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .sequence-text h2 {
+      font-size: clamp(2.1rem, 5.2vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin-bottom: 0.9rem;
+    }
+
+    .sequence-text p {
+      font-size: clamp(1rem, 1.9vw, 1.18rem);
+      color: #d1d5db;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
     /* Portfolio Container */
     .section-wrap {
       max-width: 1020px;
@@ -285,9 +355,7 @@
     }
 
     .work-card {
-      background: linear-gradient(160deg, rgba(13, 13, 17, 0.88) 0%, rgba(6, 6, 8, 0.92) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: linear-gradient(160deg, #0d0d11 0%, #060608 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
@@ -303,7 +371,7 @@
 
     .work-preview {
       height: 210px;
-      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.12), rgba(8, 8, 10, 0.85) 75%);
+      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.12), #08080a 75%);
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -385,9 +453,6 @@
       text-align: center;
       padding: 2rem;
       color: var(--muted);
-      background: rgba(10, 10, 12, 0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
     }
 
     .work-slot span {
@@ -440,7 +505,7 @@
       text-align: center;
       padding: 6rem 6vw 6.5rem;
       border-top: 1px solid var(--border);
-      background: radial-gradient(ellipse at bottom, rgba(56, 189, 248, 0.08) 0%, rgba(0, 0, 0, 0.75) 65%);
+      background: radial-gradient(ellipse at bottom, rgba(56, 189, 248, 0.08) 0%, #000000 65%);
     }
 
     .closing h2 {
@@ -549,14 +614,10 @@
       }
       .work-slot { min-height: 220px; }
       .footer-right { align-items: flex-start; }
-      .bg-floating-logo { width: 78vw; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Ambient Floating Background Logo -->
-  <img src="assets/Logo.png" alt="" aria-hidden="true" class="bg-floating-logo" />
 
   <!-- Floating Glass Nav -->
   <nav>
@@ -591,6 +652,23 @@
         <a class="btn-glass btn-outline" href="https://wa.me/919606240543?text=Hi%20Namish%2C%20I%20visited%20nisang.in%20and%20would%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener">
           WhatsApp
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll Sequence: Sensor Backdrop Appears -> Text Stays -> Text Floats Away -->
+  <section class="sequence-track" id="sequenceTrack" aria-label="Featured showcase sequence">
+    <div class="sequence-sticky" id="sequenceSticky">
+      <div class="sequence-bg" aria-hidden="true"></div>
+      <div class="sensor-core" aria-hidden="true">
+        <div class="sensor-lens">
+          <img src="assets/Logo.png" alt="" />
+        </div>
+      </div>
+      <div class="sequence-text" id="sequenceText">
+        <p class="sequence-kicker">Nisang™ Craft</p>
+        <h2>Clean Interfaces, Boundless Detail</h2>
+        <p>Focused static layouts that hold your attention on scroll and drift smoothly out of frame as the next story takes over.</p>
       </div>
     </div>
   </section>
@@ -694,8 +772,67 @@
     </div>
   </footer>
 
-  <!-- Smooth Reveal Script -->
+  <!-- Scroll Sequence + Smooth Reveal -->
   <script>
+    const track = document.getElementById('sequenceTrack');
+    const sticky = document.getElementById('sequenceSticky');
+    let ticking = false;
+
+    function updateSequence() {
+      ticking = false;
+      if (!track || !sticky) return;
+
+      const rect = track.getBoundingClientRect();
+      const scrollable = rect.height - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const p = Math.max(0, Math.min(1, (-rect.top) / scrollable));
+
+      // Backdrop & sensor graphic fade in early and hold while text floats away
+      const bgOpacity = p < 0.25 ? p / 0.25 : p > 0.9 ? Math.max(0, (1 - p) / 0.1) : 1;
+
+      let textOpacity = 0;
+      let textY = 24;
+      let textX = 0;
+      let textScale = 0.98;
+
+      if (p < 0.28) {
+        const t = p / 0.28;
+        textOpacity = t;
+        textY = (1 - t) * 24;
+        textScale = 0.98 + t * 0.02;
+      } else if (p <= 0.62) {
+        // Text stays anchored over the sensor scene
+        textOpacity = 1;
+        textY = 0;
+        textX = 0;
+        textScale = 1;
+      } else {
+        // Text floats upward and drifts subtly while fading out
+        const t = (p - 0.62) / 0.38;
+        textOpacity = Math.max(0, 1 - t * 1.15);
+        textY = -t * 110;
+        textX = Math.sin(t * Math.PI) * 16;
+        textScale = 1 - t * 0.03;
+      }
+
+      sticky.style.setProperty('--bg-opacity', bgOpacity.toFixed(3));
+      sticky.style.setProperty('--text-opacity', textOpacity.toFixed(3));
+      sticky.style.setProperty('--text-y', textY.toFixed(1) + 'px');
+      sticky.style.setProperty('--text-x', textX.toFixed(1) + 'px');
+      sticky.style.setProperty('--text-scale', textScale.toFixed(3));
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateSequence);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateSequence, { passive: true });
+    updateSequence();
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
