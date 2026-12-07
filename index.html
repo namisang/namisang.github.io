@@ -166,6 +166,38 @@
       background: radial-gradient(ellipse at 50% 60%, rgba(56, 189, 248, 0.14) 0%, #000000 68%);
     }
 
+    /* Non-sticky top floating logo behind "Namish Maravanthe" (stays at top, does not follow scroll) */
+    .hero-title-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-floating-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(110px, 18vw, 210px);
+      height: auto;
+      opacity: 0.14;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.25));
+      animation: topLogoFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes topLogoFloat {
+      0%, 100% {
+        transform: translate3d(-50%, calc(-50% - 6px), 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-50%, calc(-50% + 6px), 0) scale(1.04);
+      }
+    }
+
     /* Centered Sensor Backdrop for Craft Stage */
     .sensor-core {
       position: absolute;
@@ -230,6 +262,8 @@
     }
 
     h1 {
+      position: relative;
+      z-index: 1;
       font-size: clamp(2.6rem, 6.5vw, 4.8rem);
       font-weight: 700;
       letter-spacing: -0.035em;
@@ -237,7 +271,7 @@
       background: linear-gradient(180deg, #ffffff 30%, #8e8e93 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 1.15rem;
+      margin: 0;
     }
 
     .hero-sub {
@@ -606,13 +640,16 @@
     </div>
   </nav>
 
-  <!-- Stage 0: Hero (Starts visible immediately, flies straight up on scroll) -->
+  <!-- Stage 0: Hero (Floating logo sits behind "Namish Maravanthe" at top and stays in place on scroll) -->
   <section class="stage-track stage-track--hero" data-stage data-start-visible="true">
     <div class="stage-sticky">
       <div class="stage-bg stage-bg--hero" aria-hidden="true"></div>
       <div class="stage-content stage-content--center">
         <p class="eyebrow">Frontend &amp; Static Web Design</p>
-        <h1>Namish Maravanthe</h1>
+        <div class="hero-title-wrap">
+          <img src="assets/Logo.png" alt="" aria-hidden="true" class="hero-floating-logo" />
+          <h1>Namish Maravanthe</h1>
+        </div>
         <p class="hero-sub">
           Designing fast, clean static websites and modern frontend interfaces under <strong>Nisang™ [Bharat Nisang™]</strong>.
         </p>
@@ -775,13 +812,11 @@
         if (!sticky) continue;
 
         const rect = track.getBoundingClientRect();
-        // Enter slightly before top reaches 0 so there's zero dead gap between sections
         const leadIn = startVisible ? 0 : vh * 0.45;
         const totalSpan = Math.max(1, (rect.height - vh) + leadIn);
         const raw = (leadIn - rect.top) / totalSpan;
         const p = Math.max(0, Math.min(1, raw));
 
-        // Background crossfade
         let bgOpacity = 1;
         if (!startVisible && p < 0.25) {
           bgOpacity = p / 0.25;
@@ -789,7 +824,6 @@
           bgOpacity = Math.max(0, (1 - p) / 0.15);
         }
 
-        // Content entrance -> hold -> straight-up fly-out (X stays 0)
         let contentOpacity = 1;
         let contentY = 0;
 
